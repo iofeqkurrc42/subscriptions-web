@@ -53,15 +53,22 @@
 
                 <el-select v-model="search.type" placeholder="类型" clearable>
                     <template #prefix>类型</template>
-                    <el-option label="国内" :value="0" />
-                    <el-option label="国外" :value="1" />
+                    <el-option
+                        v-for="item in TYPE_OPTIONS"
+                        :key="item.value"
+                        :label="item.label"
+                        :value="item.value"
+                    />
                 </el-select>
 
                 <el-select v-model="search.status" placeholder="状态" clearable>
                     <template #prefix>状态</template>
-                    <el-option label="有效" value="active" />
-                    <el-option label="即将到期" value="expiring" />
-                    <el-option label="已过期" value="expired" />
+                    <el-option
+                        v-for="item in STATUS_OPTIONS"
+                        :key="item.value"
+                        :label="item.label"
+                        :value="item.value"
+                    />
                 </el-select>
 
                 <el-date-picker
@@ -362,12 +369,12 @@
                             style="width: 100%"
                             @change="calculateExpireDate"
                         >
-                            <el-option label="1个月" :value="1" />
-                            <el-option label="3个月" :value="3" />
-                            <el-option label="半年" :value="6" />
-                            <el-option label="1年" :value="12" />
-                            <el-option label="2年" :value="24" />
-                            <el-option label="3年" :value="36" />
+                            <el-option
+                                v-for="item in PERIOD_OPTIONS"
+                                :key="item.value"
+                                :label="item.label"
+                                :value="item.value"
+                            />
                         </el-select>
                     </el-form-item>
                 </div>
@@ -445,12 +452,13 @@
         >
             <div class="renew-options">
                 <el-radio-group v-model="renewPeriod">
-                    <el-radio-button label="1">1个月</el-radio-button>
-                    <el-radio-button label="3">3个月</el-radio-button>
-                    <el-radio-button label="6">半年</el-radio-button>
-                    <el-radio-button label="12">1年</el-radio-button>
-                    <el-radio-button label="24">2年</el-radio-button>
-                    <el-radio-button label="36">3年</el-radio-button>
+                    <el-radio-button
+                        v-for="item in PERIOD_OPTIONS"
+                        :key="item.value"
+                        :label="item.value"
+                    >
+                        {{ item.label }}
+                    </el-radio-button>
                 </el-radio-group>
             </div>
 
@@ -504,7 +512,7 @@
 </template>
 
 <script setup>
-import { useSubscriptions } from "@/composables/useSubscriptions";
+import { useSubscriptions, PERIOD_OPTIONS, TYPE_OPTIONS, STATUS_OPTIONS } from "@/composables/useSubscriptions";
 import "@/styles/subscriptions.css";
 
 const {

@@ -3,6 +3,29 @@ import { useRouter } from "vue-router";
 import { ElMessage, ElMessageBox } from "element-plus";
 import axios from "axios";
 
+// 订阅周期选项
+export const PERIOD_OPTIONS = [
+  { value: 1, label: "1个月" },
+  { value: 3, label: "3个月" },
+  { value: 6, label: "半年" },
+  { value: 12, label: "1年" },
+  { value: 24, label: "2年" },
+  { value: 36, label: "3年" },
+];
+
+// 订阅类型选项
+export const TYPE_OPTIONS = [
+  { value: 0, label: "国内" },
+  { value: 1, label: "国外" },
+];
+
+// 订阅状态选项
+export const STATUS_OPTIONS = [
+  { value: "active", label: "有效" },
+  { value: "expiring", label: "即将到期" },
+  { value: "expired", label: "已过期" },
+];
+
 export function useSubscriptions() {
   const router = useRouter();
   const subscriptions = ref([]);
@@ -352,5 +375,8 @@ export function useSubscriptions() {
     handleNotifyPageChange,
     formatNotifyDate,
     getChannelName,
+    PERIOD_OPTIONS,
+    TYPE_OPTIONS,
+    STATUS_OPTIONS,
   };
 }
