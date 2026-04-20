@@ -217,7 +217,7 @@ export function useSubscriptions() {
       ...row,
       start_date: formatDate(row.start_date),
       expire_date: formatDate(row.expire_date),
-      notify_days: row.notify_days || 3,
+      notify_days: row.notify_days ?? 3,
     });
     dialogVisible.value = true;
   };
@@ -320,7 +320,7 @@ export function useSubscriptions() {
   const formatNotifyDate = (dateStr) => {
     if (!dateStr) return "";
     const d = new Date(dateStr);
-    return d.toLocaleString("zh-CN");
+    return d.toLocaleString("zh-CN", { timeZone: "UTC" });
   };
 
   const getChannelName = (channel) => {
